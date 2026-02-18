@@ -14,17 +14,17 @@ App para registrar y seguir el progreso de tus entrenamientos personales. Constr
 
 ---
 
-## Tecnologías usadas
+## Requisitos previos
 
-- Vue 3 + TypeScript
-- Vite
-- Firebase Firestore + Hosting
+- Node.js 18 o superior
+- Una cuenta en [Firebase](https://firebase.google.com) con un proyecto creado
+- Firebase CLI instalado: `npm install -g firebase-tools`
 
 ---
 
-## Correr el proyecto localmente
+## Instalación
 
-1. Clona el repositorio e instala dependencias
+1. Clona el repo e instala dependencias
 ```bash
    git clone https://github.com/DylanCadena/my-virtual-trainer.git
    cd my-virtual-trainer
@@ -35,9 +35,27 @@ App para registrar y seguir el progreso de tus entrenamientos personales. Constr
 ```bash
    cp .env.example .env.local
 ```
-   Llena `.env.local` con tus credenciales de Firebase.
+   Llena `.env.local` con tus credenciales de Firebase:
+```
+   VITE_FIREBASE_API_KEY=
+   VITE_FIREBASE_AUTH_DOMAIN=
+   VITE_FIREBASE_PROJECT_ID=
+   VITE_FIREBASE_STORAGE_BUCKET=
+   VITE_FIREBASE_MESSAGING_SENDER_ID=
+   VITE_FIREBASE_APP_ID=
+```
 
 3. Levanta el proyecto
 ```bash
    npm run dev
 ```
+
+---
+
+## Deploy
+```bash
+npm run build
+firebase deploy
+```
+
+Firebase generará una URL pública donde quedará disponible la app.
